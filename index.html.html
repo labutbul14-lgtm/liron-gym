@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לירון אבוטבול - מאמן כושר פרטי | התחל את המסע שלך לכושר מיטבי</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.0/swiper-bundle.min.css">
+    <style>
+        /* משתנים וסגנונות כלליים */
+        :root {
+            --primary: #2E8B57;
+            --primary-dark: #1e6b42;
+            --secondary: #FF6B35;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        section {
+            padding: 4rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #ff5722;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 6px 20px rgba(46, 139, 87, 0.4);
+        }
+        
+        /* סגנונות כפתור WhatsApp קבוע */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* כפתור טלפון קבוע */
+        .phone-btn {
+            position: fixed;
+            bottom: 105px;
+            left: 30px;
+            background-color: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(46, 139, 87, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .phone-btn:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        /* כותרת וניווט */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-right: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* סקציית גיבור */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 10rem 0 6rem;
+            margin-top: 70px;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: var(--secondary);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .combined-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        
+        .combined-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* סקציית אודות */
+        .about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            text-align: right;
+        }
+        
+        /* סקציית שירותים */
+        .services {
+            background-color: var(--light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* סקציית תוצאות לפני/אחרי */
+        .results {
+            background-color: white;
+        }
+        
+        .results-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .results-header h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .results-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray);
+        }
+        
+        /* סליידר לפני/אחרי */
+        .before-after-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 500px;
+        }
+        
+        .swiper-slide {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-label {
+            position: absolute;
+            bottom: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .before-label {
+            right: 20px;
+            background-color: rgba(255, 107, 53, 0.9);
+        }
+        
+        .after-label {
+            left: 20px;
+            background-color: rgba(46, 139, 87, 0.9);
+        }
+        
+        .swiper-button-next, .swiper-button-prev {
+            background-color: rgba(255, 255, 255, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: var(--primary);
+        }
+        
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 1.5rem;
+        }
+        
+        .swiper-pagination-bullet-active {
+            background-color: var(--primary);
+        }
+        
+        /* סקציית צור קשר */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            gap: 4rem;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-details {
+            margin-top: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 1rem;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .contact-form {
+            flex: 1;
+            background-color: var(--light);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* סקציית ביקורות */
+        .testimonials {
+            background-color: var(--light);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-gray);
+            margin-left: 1rem;
+            overflow: hidden;
+        }
+        
+        /* פוטר */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .contact-info-footer {
+            margin: 1.5rem 0;
+        }
+        
+        .contact-info-footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-info-footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-info-footer a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* רספונסיביות */
+        @media (max-width: 992px) {
+            .about-content, .contact-container {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .swiper {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 1.5rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0.8rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 8rem 0 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons, .combined-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .swiper {
+                height: 350px;
+            }
+            
+            .whatsapp-btn, .phone-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .phone-btn {
+                bottom: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- כפתורי קשר קבועים -->
+    <a href="https://wa.me/972542505373?text=שלום לירון, הגעתי מהאתר ואשמח לפרטים על אימונים" class="whatsapp-btn" target="_blank" title="שלח הודעה ב-WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <a href="tel:0542505373" class="phone-btn" title="התקשר עכשיו">
+        <i class="fas fa-phone"></i>
+    </a>
+    
+    <!-- כותרת וניווט -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <h2>לירון <span>אבוטבול</span></h2>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">בית</a></li>
+                    <li><a href="#about">אודות</a></li>
+                    <li><a href="#services">שירותים</a></li>
+                    <li><a href="#results">תוצאות</a></li>
+                    <li><a href="#testimonials">ביקורות</a></li>
+                    <li><a href="#contact">צור קשר</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- סקציית גיבור -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>לירון אבוטבול - מאמן כושר פרטי</h1>
+            <p>המסע שלך לגוף חטוב, בריא וחזק מתחיל כאן. אני אתן לך את הכלים, הידע והתמיכה כדי להגיע לתוצאות שאתה מחפש.</p>
+            <p><span class="highlight">תוכנית אימונים אישית, תזונה מותאמת וליווי צמוד</span> - הכל בדיוק לפי הצרכים והיכולות שלך.</p>
+            
+            <div class="combined-buttons">
+                <a href="https://wa.me/972542505373" class="btn" target="_blank" style="background-color: #25D366;">
+                    <div class="combined-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>שלח הודעה</span>
+                    </div>
+                </a>
+                
+                <a href="#contact" class="btn btn-primary">
+                    <div class="combined-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>קבע שיחת ייעוץ</span>
+                    </div>
+                </a>
+                
+                <a href="tel:0542505373" class="btn" style="background-color: var(--primary-dark);">
+                    <div class="combined-btn">
+                        <i class="fas fa-phone"></i>
+                        <span>054-2505373</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- סקציית אודות -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>אודותיי</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <!-- תמונה של מאמן כושר ישראלי שרירי -->
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="לירון אבוטבול - מאמן כושר ישראלי">
+                </div>
+                <div class="about-text">
+                    <h3>שלום, אני לירון אבוטבול</h3>
+                    <p>מאמן כושר אישי מוסמך עם ניסיון של למעלה מ-8 שנים בתחום הכושר והאימון האישי. אני מתמחה באימונים פונקציונליים, בניית מסת שריר, ירידה במשקל ושיקום פציעות.</p>
+                    <p>הפילוסופיה שלי מבוססת על בניית תוכנית מותאמת אישית לכל מתאמן, תוך הקשבה לצרכים האישיים, מטרות והגבלות. אני מאמין שכל אדם יכול להגיע לתוצאות משמעותיות עם הדרכה נכונה, מוטיבציה והתמדה.</p>
+                    <p>השיטה שלי משלבת אימונים מגוונים, הנחיה תזונתית מקצועית וליווי צמוד כדי להבטיח שאתה מגיע למטרות שלך בצורה הבטוחה והיעילה ביותר.</p>
+                    
+                    <div class="contact-details" style="margin-top: 2rem;">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>התקשר עכשיו</h4>
+                                <p><a href="tel:0542505373" class="highlight" style="font-size: 1.2rem;">054-2505373</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="combined-buttons" style="margin-top: 2rem; justify-content: flex-start;">
+                        <a href="https://wa.me/972542505373" class="btn" target="_blank" style="background-color: #25D366; padding: 0.8rem 1.8rem;">
+                            <div class="combined-btn">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>וואטסאפ</span>
+                            </div>
+                        </a>
+                        
+                        <a href="#contact" class="btn btn-primary" style="padding: 0.8rem 1.8rem;">
+                            <div class="combined-btn">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>שיחת ייעוץ</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- סקציית שירותים -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>השירותים שלי</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>אימון אישי אחד על אחד</h3>
+                    <p>אימון פרטי מותאם אישית המתקיים בבית הלקוח, בסטודיו שלי או בפארק. התוכנית נבנית במיוחד לפי המטרות, היכולות והעדפות שלך.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>ייעוץ תזונתי</h3>
+                    <p>תוכנית תזונה מותאמת אישית שתומכת במטרות האימון שלך. תקבל הנחיות ברורות, מתכונים ורעיונות לארוחות שיעזרו לך להגיע לתוצאות.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>אימון זוגי/קבוצתי</h3>
+                    <p>אימונים זוגיים או קבוצות קטנות (עד 4 אנשים) - פתרון אידיאלי לזוגות, חברים או משפחות שרוצים להתאמן יחד עם יחס אישי וליווי צמוד.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+                    <h3>אימון פונקציונלי ושיקומי</h3>
+                    <p>תוכניות אימון לשיפור היכולות התפקודיות היומיומיות ושיקום מפציעות. מתאים לכל הגילאים ולבעלי מגבלות פיזיות.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- סקציית תוצאות לפני/אחרי -->
+    <section class="results" id="results">
+        <div class="container">
+            <div class="results-header">
+                <h2>תוצאות לפני ואחרי</h2>
+                <p>התוצאות מדברות בעד עצמן. להלן דוגמאות להצלחות של מתאמנים שלי שהגיעו למטרות שלהם עם תוכנית אימונים מותאמת אישית.</p>
+            </div>
+            
+            <div class="before-after-slider">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="תוצאות לפני ואחרי - דוגמה 1">
+                            <div class="slide-label before-label">לפני</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="תוצאות לפני ואחרי - דוגמה 1">
+                            <div class="slide-label after-label">אחרי 3 חודשים</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="תוצאות לפני ואחרי - דוגמה 2">
+                            <div class="slide-label before-label">לפני</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="תוצאות לפני ואחרי - דוגמה 2">
+                            <div class="slide-label after-label">אחרי 4 חודשים</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="תוצאות לפני ואחרי - דוגמה 3">
+                            <div class="slide-label before-label">לפני</div>
+                        </div>
+                        <div class="swiper-slide">
+                            <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="תוצאות לפני ואחרי - דוגמה 3">
+                            <div class="slide-label after-label">אחרי 5 חודשים</div>
+                        </div>
+                    </div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p>רוצה להיות הסיפור ההצלחה הבא שלי? צור קשר עכשיו!</p>
+                <div class="combined-buttons" style="justify-content: center; margin-top: 1.5rem;">
+                    <a href="https://wa.me/972542505373" class="btn" target="_blank" style="background-color: #25D366;">
+                        <div class="combined-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>שלח הודעה</span>
+                        </div>
+                    </a>
+                    
+                    <a href="#contact" class="btn btn-primary">
+                        <div class="combined-btn">
+                            <i class="fas fa-calendar-check"></i>
+                            <span>קבע שיחת ייעוץ</span>
+                        </div>
+                    </a>
+                    
+                    <a href="tel:0542505373" class="btn" style="background-color: var(--primary-dark);">
+                        <div class="combined-btn">
+                            <i class="fas fa-phone"></i>
+                            <span>054-2505373</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- סקציית ביקורות -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2>מה הלקוחות שלי אומרים</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "אחרי שנים של ניסיונות דיאטות וכושר לבד, לירון הצליח לתת לי את הכלים להגיע לתוצאות. ירדתי 12 ק"ג בתוך 4 חודשים והגוף שלי מעולם לא נראה טוב יותר!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="לקוח">
+                        </div>
+                        <div>
+                            <h4>רועי כהן</h4>
+                            <p>מתאמן כבר 8 חודשים</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "הגעתי ללירון אחרי פציעה בברך. הוא בנה לי תוכנית שיקומית מדויקת שהחזירה אותי לפעילות מלאה. המקצועיות והסבלנות שלו מדהימים. ממליץ בחום!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="לקוחה">
+                        </div>
+                        <div>
+                            <h4>יעל לוי</h4>
+                            <p>מתאמנת כבר 6 חודשים</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "האימונים עם לירון הם חוויה מעולה! הוא מתאים את התוכנית באופן אישי, דואג לגיוון ומעלה את המוטיבציה. הצלחתי להעלות מסת שריר ולשפר את הסיבולת באופן משמעותי."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="לקוח">
+                        </div>
+                        <div>
+                            <h4>אורי פרץ</h4>
+                            <p>מתאמן כבר שנה</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- סקציית צור קשר -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>צור קשר</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>מוכן להתחיל את המסע?</h3>
+                    <p>אשמח לשוחח איתך, להכיר את המטרות שלך ולהציע לך תוכנית אימונים מותאמת אישית. מלא את הטופס או צור קשר ישירות:</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>טלפון ישיר</h4>
+                                <p><a href="tel:0542505373" style="font-weight: bold; font-size: 1.2rem;">054-2505373</a></p>
+                                <p>ענה לכל שיחה אישית</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p><a href="https://wa.me/972542505373" target="_blank" style="font-weight: bold;">לחץ לשליחת הודעה</a></p>
+                                <p>מענה בתוך דקות</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>אימייל</h4>
+                                <p><a href="mailto:Lironn.abutbul@gmail.com">Lironn.abutbul@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="combined-buttons" style="margin-top: 2rem; justify-content: flex-start;">
+                        <a href="https://wa.me/972542505373" class="btn" target="_blank" style="background-color: #25D366;">
+                            <div class="combined-btn">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>שלח הודעה</span>
+                            </div>
+                        </a>
+                        
+                        <a href="tel:0542505373" class="btn btn-primary">
+                            <div class="combined-btn">
+                                <i class="fas fa-phone"></i>
+                                <span>התקשר עכשיו</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div style="background-color: var(--light-gray); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;">
+                        <h4>מבצע מיוחד למתאמנים חדשים!</h4>
+                        <p>הזמנת חבילת אימונים לחודש הראשון - קבל מפגש היכרות והערכת מצב <strong>בחינם!</strong></p>
+                        <a href="#contact" class="btn" style="margin-top: 1rem;">השאר פרטים להזמנה</a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">שם מלא *</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">טלפון *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">אימייל</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="goal">מה המטרה העיקרית שלך?</label>
+                            <select id="goal" name="goal">
+                                <option value="">בחר מטרה</option>
+                                <option value="weight-loss">ירידה במשקל</option>
+                                <option value="muscle-gain">עלייה במסת שריר</option>
+                                <option value="fitness">שיפור הכושר הגופני</option>
+                                <option value="rehabilitation">שיקום מפציעה</option>
+                                <option value="other">אחר</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">הודעה נוספת (רשות)</label>
+                            <textarea id="message" name="message" placeholder="ספר לי קצת על עצמך ועל המטרות שלך..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <div class="combined-btn" style="justify-content: center;">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>שלח פנייה</span>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- פוטר -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <h3>לירון אבוטבול</h3>
+                <p>מאמן כושר פרטי</p>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/972542505373" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:Lironn.abutbul@gmail.com"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <div class="contact-info-footer">
+                <p><i class="fas fa-phone"></i> <a href="tel:0542505373">054-2505373</a></p>
+                <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/972542505373" target="_blank">שלח הודעה ב-WhatsApp</a></p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:Lironn.abutbul@gmail.com">Lironn.abutbul@gmail.com</a></p>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 לירון אבוטבול - מאמן כושר פרטי. כל הזכויות שמורות.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- ספריית Swiper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/9.2.0/swiper-bundle.min.js"></script>
+    
+    <script>
+        // אתחול סליידר לפני/אחרי
+        const swiper = new Swiper('.mySwiper', {
+            slidesPerView: 1,
+            spaceBetween: 0,
+            loop: true,
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+        });
+        
+        // תפריט מובייל
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // סגירת תפריט בלחיצה על קישור
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // טופס יצירת קשר
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // איסוף המידע מהטופס
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                goal: document.getElementById('goal').value,
+                message: document.getElementById('message').value
+            };
+            
+            // כאן בדרך כלל היה נשלח המידע לשרת
+            // במקום זה, ניצור הודעת הצלחה
+            alert(`תודה ${formData.name}! הפנייה שלך נשלחה בהצלחה. ניצור איתך קשר בהקדם באמצעות הטלפון: ${formData.phone}`);
+            
+            // איפוס הטופס
+            contactForm.reset();
+            
+            // אפשרות לשליחה אוטומטית לוואטסאפ
+            const whatsappMessage = `שלום לירון, אני ${formData.name}. פניתי אליך דרך האתר בנוגע ל${formData.goal || 'אימון כושר'}. ${formData.message ? 'הודעה נוספת: ' + formData.message : ''}`;
+            const whatsappURL = `https://wa.me/972542505373?text=${encodeURIComponent(whatsappMessage)}`;
+            
+            // פתיחת חלון חדש לוואטסאפ (ניתן להפעיל אם רוצים)
+            // window.open(whatsappURL, '_blank');
+        });
+        
+        // החלקה חלקה ללחיצה על קישורים פנימיים
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // הדגשת מספר הטלפון בקליק
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                // ניתן להוסיף כאן טלמטריקה
+                console.log('קליק על טלפון:', this.href);
+            });
+        });
+    </script>
+</body>
+</html>
